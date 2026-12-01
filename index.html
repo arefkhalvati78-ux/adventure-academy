@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>آکادمی ماجراجویی | ورود به جهان یادگیری</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#111d30;--panel2:#16243a;--cyan:#42d9e8;--blue:#648cff;--text:#eef5ff;--muted:#9aabc4;--line:rgba(190,220,255,.13);--danger:#ff7b88;--green:#6ee7b7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,rgba(66,217,232,.13),transparent 32%),radial-gradient(circle at 85% 80%,rgba(100,140,255,.16),transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+    .shell{width:min(100%,980px);display:grid;grid-template-columns:1fr 1fr;background:rgba(17,29,48,.88);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #0008;backdrop-filter:blur(16px)}
+    .story{padding:42px 36px;background:linear-gradient(145deg,rgba(66,217,232,.12),rgba(100,140,255,.08));display:flex;flex-direction:column;justify-content:space-between;min-height:570px;border-left:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:.2px}
+    .logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#071321;font-size:23px;box-shadow:0 8px 25px #42d9e833}
+    .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1px;margin-top:42px}
+    h1{font-size:clamp(28px,4vw,42px);line-height:1.55;margin:12px 0}
+    .story p{color:var(--muted);line-height:2;font-size:14px}
+    .steps{display:grid;gap:12px;margin-top:26px}
+    .step{display:flex;align-items:center;gap:12px;color:#c9d7e9;font-size:13px}
+    .step b{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:#42d9e81c;color:var(--cyan);border:1px solid #42d9e833}
+    .formside{padding:42px 38px;display:flex;flex-direction:column;justify-content:center}
+    .formside h2{font-size:25px;margin:0 0 8px}
+    .sub{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 25px}
+    .tabs{display:flex;gap:8px;padding:5px;background:#091321;border:1px solid var(--line);border-radius:13px;margin-bottom:22px}
+    .tabs button{flex:1;border:0;border-radius:9px;padding:11px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+    .tabs button.active{background:var(--panel2);color:var(--cyan);box-shadow:0 3px 14px #0004}
+    label{display:block;font-size:12px;color:#c6d5e8;margin:15px 0 8px}
+    input{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:#091321;color:var(--text);font:inherit;outline:none;transition:.2s}
+    input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42d9e81b}
+    .primary{width:100%;margin-top:22px;border:0;border-radius:13px;padding:14px;background:linear-gradient(110deg,var(--cyan),#78a5ff);color:#071321;font: bold 14px Tahoma;cursor:pointer;transition:.2s}
+    .primary:disabled{opacity:.55;cursor:wait}
+    .message{display:none;margin-top:15px;padding:12px 13px;border-radius:11px;font-size:12px;line-height:1.9;background:#42d9e811;border:1px solid #42d9e833;color:#bceef3}
+    .message.error{display:block;background:#ff7b8810;border-color:#ff7b8844;color:#ffadb5}
+    .message.ok{display:block}
+    .hidden{display:none!important}
+    .dashboard{text-align:center}
+    .avatar{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#071321;font-size:32px}
+    .welcome{font-size:27px;margin:0 0 10px}
+    .dashboard p{color:var(--muted);line-height:2;font-size:13px}
+    .quest{margin:24px 0;padding:18px;text-align:right;border:1px solid var(--line);border-radius:16px;background:#091321}
+    .quest strong{color:var(--cyan);font-size:13px}
+    .quest p{margin:8px 0 0}
+    .secondary{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+    .footer{margin-top:22px;color:#71839d;font-size:10px;text-align:center;line-height:1.8}
+    @media(max-width:720px){body{padding:12px;align-items:flex-start}.shell{grid-template-columns:1fr;border-radius:22px}.story{min-height:auto;padding:24px 22px;border-left:0;border-bottom:1px solid var(--line)}.eyebrow{margin-top:24px}.story h1{font-size:27px}.story p{margin-bottom:0}.steps{grid-template-columns:1fr 1fr;margin-top:18px}.formside{padding:28px 22px}.story .brand{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="story">
+      <div>
+        <div class="brand"><div class="logo">✦</div><span>آکادمی ماجراجویی</span></div>
+        <div class="eyebrow">یک مسیر متفاوت برای یادگیری</div>
+        <h1>یادگیری، این بار<br>مثل یک ماجراجویی است.</h1>
+        <p>در این جهان، هر مهارتی که یاد می‌گیری یک قدم تو را جلوتر می‌برد. مأموریت‌ها را انجام بده، تجربه جمع کن و فصل‌های تازه را باز کن.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>۱</b><span>ساخت حساب کاربری</span></div>
+        <div class="step"><b>۲</b><span>ذخیره پیشرفت</span></div>
+        <div class="step"><b>۳</b><span>شروع مأموریت‌ها</span></div>
+        <div class="step"><b>۴</b><span>باز کردن مرحله‌ها</span></div>
+      </div>
+    </section>
+
+    <section class="formside">
+      <div id="authPanel">
+        <h2 id="formTitle">به ماجراجویی خوش آمدی</h2>
+        <p class="sub" id="formSubtitle">برای ورود به جهان یادگیری، حساب بساز یا وارد حساب قبلی‌ات شو.</p>
+        <div class="tabs">
+          <button id="signupTab" class="active" type="button">ساخت حساب</button>
+          <button id="loginTab" type="button">ورود</button>
+        </div>
+        <form id="authForm">
+          <div id="nameGroup">
+            <label for="displayName">نامی که در بازی نمایش داده می‌شود</label>
+            <input id="displayName" type="text" maxlength="30" autocomplete="name" placeholder="مثلاً آرش" required>
+          </div>
+          <label for="email">ایمیل</label>
+          <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="password">رمز عبور</label>
+          <input id="password" type="password" autocomplete="new-password" minlength="6" placeholder="حداقل ۶ کاراکتر" required>
+          <button class="primary" id="submitBtn" type="submit">ساخت حساب و شروع</button>
+        </form>
+        <div id="message" class="message" role="status"></div>
+      </div>
+
+      <div id="dashboard" class="dashboard hidden">
+        <div class="avatar">✦</div>
+        <h2 class="welcome" id="welcomeTitle">خوش آمدی!</h2>
+        <p>حساب تو با موفقیت به این دستگاه متصل شده است. از این به بعد می‌توانی با همین ایمیل وارد شوی و اطلاعات پروفایلت را بازیابی کنی.</p>
+        <div class="quest">
+          <strong>اولین مأموریت</strong>
+          <p>این فقط دروازه ورود است. در نسخه بعدی، نقشه جهان، درس‌ها، امتیاز تجربه و مأموریت‌های آموزشی را به آن اضافه می‌کنیم.</p>
+        </div>
+        <button class="primary" id="continueBtn" type="button">ورود به صفحه اصلی</button>
+        <button class="secondary" id="logoutBtn" type="button">خروج از حساب</button>
+      </div>
+      <div class="footer">نسخه آغازین پروژه · اطلاعات حساب با سرویس امن Supabase مدیریت می‌شود.</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // این دو مقدار به پروژه Supabase شما وصل شده‌اند.
+    const SUPABASE_URL = "https://pehjkzrmpleyvxznvdnw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_eGmuWUP_WUxQ70fqPg5hzg_nlen4pFe";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const $ = (id) => document.getElementById(id);
+    let mode = "signup";
+    let currentUser = null;
+
+    function showMessage(text, type = "ok") {
+      const box = $("message");
+      box.textContent = text;
+      box.className = "message " + type;
+    }
+    function clearMessage() {
+      $("message").textContent = "";
+      $("message").className = "message";
+    }
+    function setMode(nextMode) {
+      mode = nextMode;
+      clearMessage();
+      const signup = mode === "signup";
+      $("signupTab").classList.toggle("active", signup);
+      $("loginTab").classList.toggle("active", !signup);
+      $("nameGroup").classList.toggle("hidden", !signup);
+      $("displayName").required = signup;
+      $("formTitle").textContent = signup ? "به ماجراجویی خوش آمدی" : "دوباره وارد شو";
+      $("formSubtitle").textContent = signup
+        ? "نام، ایمیل و رمز عبورت را وارد کن تا حساب مخصوص خودت ساخته شود."
+        : "با همان ایمیل و رمزی که هنگام ثبت‌نام انتخاب کردی وارد شو.";
+      $("submitBtn").textContent = signup ? "ساخت حساب و شروع" : "ورود به حساب";
+      $("password").autocomplete = signup ? "new-password" : "current-password";
+    }
+    $("signupTab").addEventListener("click", () => setMode("signup"));
+    $("loginTab").addEventListener("click", () => setMode("login"));
+
+    async function showUserArea(user) {
+      currentUser = user;
+      $("authPanel").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      let displayName = user.user_metadata?.display_name || "";
+      const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("display_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error(error);
+        $("welcomeTitle").textContent = "خوش آمدی!";
+        return;
+      }
+
+      if (profile?.display_name) {
+        displayName = profile.display_name;
+      } else {
+        if (!displayName) {
+          displayName = (user.email || "ماجراجو").split("@")[0];
+        }
+        const { error: insertError } = await supabaseClient
+          .from("profiles")
+          .insert({ id: user.id, display_name: displayName });
+        if (insertError) {
+          console.error(insertError);
+          $("welcomeTitle").textContent = "خوش آمدی، " + displayName;
+          return;
+        }
+      }
+      $("welcomeTitle").textContent = "خوش آمدی، " + displayName;
+    }
+
+    $("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const displayName = $("displayName").value.trim();
+      const button = $("submitBtn");
+      button.disabled = true;
+      button.textContent = "لطفاً صبر کن...";
+
+      try {
+        if (mode === "signup") {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { display_name: displayName } }
+          });
+          if (error) throw error;
+
+          if (data.session) {
+            await showUserArea(data.user);
+          } else {
+            showMessage("حساب ساخته شد. لینک تأیید به ایمیلت فرستاده شده است. ایمیلت را تأیید کن، سپس از بخش «ورود» وارد شو.", "ok");
+            setMode("login");
+            $("email").value = email;
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await showUserArea(data.user);
+        }
+      } catch (error) {
+        console.error(error);
+        let msg = error.message || "مشکلی پیش آمد. دوباره تلاش کن.";
+        if (msg.toLowerCase().includes("invalid login")) msg = "ایمیل یا رمز عبور درست نیست.";
+        if (msg.toLowerCase().includes("email not confirmed")) msg = "اول ایمیلت را از طریق لینک ارسال‌شده تأیید کن.";
+        showMessage(msg, "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = mode === "signup" ? "ساخت حساب و شروع" : "ورود به حساب";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) showMessage(error.message, "error");
+      $("dashboard").classList.add("hidden");
+      $("authPanel").classList.remove("hidden");
+      setMode("login");
+    });
+
+    $("continueBtn").addEventListener("click", () => {
+      alert("در نسخه بعدی، این دکمه وارد نقشه ماجراجویی و اولین مأموریت آموزشی می‌شود.");
+    });
+
+    // اگر کاربر قبلاً وارد شده باشد، نشست ذخیره‌شده بازیابی می‌شود.
+    supabaseClient.auth.getSession().then(({ data }) => {
+      if (data.session?.user) showUserArea(data.session.user);
+    });
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session?.user) showUserArea(session.user);
+    });
+  </script>
+</body>
+  </html>
